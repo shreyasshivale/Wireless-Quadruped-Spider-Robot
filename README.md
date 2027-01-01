@@ -1,52 +1,46 @@
-# Wireless Quadruped Spider Robot — Spider Quad V3.0
+Wireless Quadruped Spider Robot — Spider Quad V3.0
+<p align="center">
+  <img src="Images/Project-Cover.png" alt="Spider Quad V3.0 wireless quadruped robot project cover" width="100%">
+</p><p align="center">
+  <strong>Custom 2-layer controller PCB for a 12-servo wireless quadruped robot.</strong><br>
+  Arduino Nano · nRF24L01+ PA/LNA · 12 servo channels
+</p>Project status: PCB design package / prototype pending. Digital KiCad checks are documented in Hardware/PCB/Reports/Checks.txt. Physical fit, powered bench testing, radio performance, servo-current margin and thermal performance have not yet been validated. The cover image is a concept/illustrative project graphic, not a photograph of a completed tested robot.
 
-An Arduino Nano–based wireless quadruped robot platform using 12 SG90-class servo channels and an nRF24L01+ PA/LNA radio module. This repository contains the custom carrier PCB design, manufacturing outputs, bill of materials, assembly guidance and verification records.
-
-> **Project status: PCB design package / prototype pending.** Digital KiCad checks are documented in `Hardware/PCB/Reports/Checks.txt`. Physical fit, powered bench testing, radio performance, servo-current margin and thermal performance have not yet been validated. Do not treat the design as a production-tested board.
-
-## Hardware overview
-
-| Item | Design specification |
-|---|---|
-| Controller footprint | Classic 5 V ATmega328P Arduino Nano, Mini-USB style |
-| Servo outputs | 12 channels, arranged as 4 legs × 3 joints |
-| Radio interface | 2×4 socket for HW-237-style nRF24L01+ PA/LNA module |
-| PCB dimensions | 90 × 45 mm |
-| PCB stack-up | 2-layer FR-4 design; fabrication package intended for 2 oz copper on each side |
-| CAD | KiCad 10 project files |
-
-The PCB guide specifies **two separate regulated supply rails with a common ground**: one for the servo branch and one for logic. A 2S battery pack, where used by the robot, must feed appropriately rated regulated converters and protection; never connect a raw battery pack directly to the PCB's 5 V inputs. Confirm the actual servo voltage rating and converter current capability before powering the assembly.
-
-## Repository layout
-
-```text
+Hardware specifications
+Subsystem	Specification
+Main controller	Classic 5 V ATmega328P Arduino Nano, Mini-USB style
+Robot configuration	4 legs × 3 joints (12 degrees of freedom)
+Servo outputs	12 SG90-class servo channels
+Wireless link	nRF24L01+ PA/LNA module
+Radio connector	2×4 socket for HW-237-style module
+Battery configuration	2 × 3.7 V, 2000 mAh Li-ion cells in series (2S)
+Battery pack voltage	7.4 V nominal; 8.4 V fully charged
+Power architecture	Separate regulated 5 V servo and logic rails with common ground
+PCB dimensions	90 × 45 mm
+PCB construction	2-layer FR-4; fabrication package intended for 2 oz copper on both sides
+CAD software	KiCad 10
+Power note: The 2S battery pack must feed appropriately rated regulated converters and protection. Never connect the raw battery pack directly to the PCB's 5 V inputs. Confirm the actual servo voltage rating and converter current capability before powering the assembly. The servo supply must be sized for peak/stall current, not just average current.
+PCB preview
+Top side	Bottom side
+	
+Repository layout
 Hardware/PCB/KiCad/       KiCad schematic, PCB and project files
 Hardware/PCB/Gerbers/     Gerber layers, plated drill and optional stencil
 Hardware/PCB/Assembly/    BOM and assembly/build guide
 Hardware/PCB/Reports/     ERC, DRC, drill and electrical-test records
 Documentation/            Schematic, copper and 1:1 fit/stack PDFs
-Images/                   PCB top and bottom previews
-```
-
-## Design verification
-
-The supplied verification record reports zero configured ERC and DRC errors/warnings and zero unconnected pads. It also documents 127 schematic pins checked, including 11 intentional opens, and 118 plated drill hits. These are **digital design checks**, not proof of manufacturing quality or working hardware. Review the full record and reports in `Hardware/PCB/Reports/`.
-
-## Before fabrication
-
-1. Print `Documentation/Fit_1to1.pdf` and `Documentation/SpiderQuad_V3_Stack_Check.pdf` at 100% and check the actual Nano, radio module, antenna elbow, riser, connectors and enclosure clearances.
-2. Upload `Hardware/PCB/Gerbers/SpiderQuad_V3_Gerbers_2oz.zip` to the board manufacturer's preview. Confirm 2 layers, 1.6 mm finished thickness, 2 oz finished copper on both sides, outline, plated drills, clearances and annular rings are accepted.
+Images/                   Project cover and PCB previews
+Design verification
+The supplied verification record reports zero configured ERC and DRC errors/warnings and zero unconnected pads. It also documents 127 schematic pins checked, including 11 intentional opens, and 118 plated drill hits. These are digital design checks, not proof of manufacturing quality or working hardware. Review the full record and reports in Hardware/PCB/Reports/.
+Before fabrication
+1. Print Documentation/Fit_1to1.pdf and Documentation/SpiderQuad_V3_Stack_Check.pdf at 100% and check the actual Nano, radio module, antenna elbow, riser, connectors and enclosure clearances.
+2. Upload Hardware/PCB/Gerbers/SpiderQuad_V3_Gerbers_2oz.zip to the board manufacturer's preview. Confirm 2 layers, 1.6 mm finished thickness, 2 oz finished copper on both sides, outline, plated drills, clearances and annular rings are accepted.
 3. Confirm the manufacturer's preview and electrical test before ordering one prototype.
 4. Bench-test both regulated rails separately with current limiting. Verify polarity, voltage, common ground, connector temperatures, servo peak current, radio startup and loss-of-link behaviour before fitting all servos.
-
-The project documentation explicitly states that physical fit and powered/operational tests have not been run yet. Prototype testing is required before a batch order.
-
-## Pin mapping
-
-The assembly guide includes the detailed Nano pin assignment, radio socket pinout, servo channel order, component selections and bring-up procedure. Read `Hardware/PCB/Assembly/Assembly-Build-Guide.md` before assembly.
-
-## Design files and use
-
-The KiCad files are in `Hardware/PCB/KiCad/`. Open `SpiderQuad_V3.kicad_pro` using KiCad 10 or a compatible newer version. Fabrication layers and the plated drill file are in `Hardware/PCB/Gerbers/`.
+Physical fit and powered/operational tests have not yet been run. Prototype testing is required before a batch order.
+Pin mapping and assembly
+The assembly guide includes the detailed Nano pin assignment, radio socket pinout, servo channel order, component selections and bring-up procedure. Read Hardware/PCB/Assembly/Assembly-Build-Guide.md before assembly.
+Design files and use
+The KiCad files are in Hardware/PCB/KiCad/. Open SpiderQuad_V3.kicad_pro using KiCad 10 or a compatible newer version. Fabrication layers and the plated drill file are in Hardware/PCB/Gerbers/.
 
 No license has been assigned to this repository yet. All rights and reuse permissions remain unspecified until a license is added.
