@@ -1,0 +1,44 @@
+Assembly B | Recheck from saved V3 ZIP files
+The only component value changed is C10, now 10 uF 50 V Panasonic EEU-FR1H100.
+No change to board fabrication data. After normalising generation timestamps,
+seven replotted Gerbers and one plated drill file exactly matched the saved files.
+The extracted schematic and corrected schematic have identical pin connections.
+The new schematic was compared to a separately specified pin map for 127 pins,
+including 11 intentional opens. All matched. KiCad ERC and DRC were rerun after
+the correction with schematic comparison and copper zone refill.
+
+Open conditions before a prototype order
+Confirm physical fit with the actual modules, antenna elbow, riser and wiring.
+Confirm the chosen board house accepts these features at 2 oz on both layers.
+Use its online manufacturing check and electrical test. No vendor check was run.
+
+Open conditions before operational use or any batch order
+Measure both supply rails under motion and confirm radio startup and RF operation.
+Verify current, thermal margins, mechanical restraint and link-loss behaviour.
+The 10 A fuse ceiling is not a verified current rating. No bench tests were run.
+
+Spider Quad V3.0 | Digital verification for prototype
+KiCad 10.0.8. See ERC.rpt and DRC.rpt for configured checks and exclusions.
+Zero reported ERC and DRC errors or warnings. Schematic parity enabled.
+Zero unconnected pads. Four closed outline segments, 90 x 45 mm.
+118 plated drill hits including 14 vias. No non-plated holes.
+Front mask at all component drill centres. Back adds 26 surface pads.
+No via mask openings. Bottom paste is separate.
+
+Additional check of plotted copper against the schematic netlist
+Copper geometry sampled at 90 pixels/mm and joined through plated holes.
+Contact locations assigned by physical footprint coordinates.
+39 groups include intentional isolated pins. No split or merged groups found.
+Servo signals, RF signal dividers, MISO, radio ground, supply and U1 tab checked.
+This sampling test supplements KiCad DRC. It cannot certify clearance tolerances,
+component behaviour, current, thermal limits, RF performance or mechanical fit.
+
+min component and via annular rings 0.30000000000000004 0.25
+min component and via annular rings 0.30000000000000004 0.25
+connected copper groups 39 orphan islands set()
+signal groups 39 pin numbers 127 total distinct 39
+split []
+All checks passed
+
+SpiderQuad_V3_Gerbers_2oz.zip SHA-256
+8dc91dab01a9dfd829b8e9deab5feed58a978ae7a0734829a96ae0cd90498221

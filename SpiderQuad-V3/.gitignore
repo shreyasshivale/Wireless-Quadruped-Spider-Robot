@@ -1,0 +1,10 @@
+# KiCad temporary / backup files
+*-backups/
+*.kicad_prl
+*.lck
+*.bak
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
